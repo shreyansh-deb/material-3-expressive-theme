@@ -1,19 +1,19 @@
 ---
-name: orion-m3e-compose-ui
+name: material-3-expressive-theme
 description: >-
-  Design and build Orion-Store-inspired Material 3 Expressive (M3E) Jetpack Compose UIs for
-  Android apps with a 5-mode animated theme engine (OLED, Dark, Dusk, Light, System), 5 tonal
-  Bento palettes, Google Fonts with tabular numerals (tnum), real-time Haze frosted glass with
-  solid opaque blurred-backdrop sheets, organic scalloped/clover shapes, 120fps render-layer
-  motion, scroll-safe hold gestures, and procedural SoundPool + haptic feedback. Use whenever
-  designing, theming, styling, building, or auditing an Android Compose UI, theme system,
-  floating dock, modal sheet, adaptive icon, splash screen, or Glance widget.
+  Design and build Material 3 Expressive (M3E) Jetpack Compose UIs for Android apps with a
+  5-mode animated theme engine (OLED, Dark, Dusk, Light, System), 5 tonal Bento palettes, Google
+  Fonts with tabular numerals (tnum), real-time Haze frosted glass with solid opaque
+  blurred-backdrop sheets, organic scalloped/clover shapes, 120fps render-layer motion, scroll-safe
+  hold gestures, and procedural SoundPool + haptic feedback. Use whenever designing, theming,
+  styling, building, or auditing an Android Compose UI, theme system, floating dock, modal sheet,
+  adaptive icon, splash screen, or Glance widget.
 ---
 
-# Orion M3E Compose UI — Complete System Reference
+# Material 3 Expressive Theme — Complete System Reference
 
-Self-contained engineering & design specification for building flagship, Orion-Store-inspired
-Material 3 Expressive (M3E) Android apps in Kotlin + Jetpack Compose.
+Self-contained engineering & design specification for building flagship Material 3 Expressive
+(M3E) Android apps in Kotlin + Jetpack Compose.
 
 ---
 

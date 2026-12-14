@@ -1,28 +1,30 @@
 {
-  "name": "orion-m3e-compose-ui",
-  "displayName": "Orion M3E Compose UI",
-  "version": "1.0.0",
-  "description": "Orion-Store-inspired Material 3 Expressive (M3E) Jetpack Compose UIs for Android apps with a 5-mode animated theme engine (OLED, Dark, Dusk, Light, System), 5 tonal Bento palettes, Google Fonts with tabular numerals (tnum), real-time Haze frosted glass with solid opaque blurred-backdrop sheets, organic scalloped/clover shapes, 120fps render-layer motion, scroll-safe hold gestures, and procedural SoundPool + haptic feedback.",
+  "name": "material-3-expressive-theme",
+  "displayName": "Material 3 Expressive Theme",
+  "version": "1.1.0",
+  "description": "Material 3 Expressive (M3E) Jetpack Compose UI theme & design system for Android \u2014 5 animated theme modes, tonal Bento cards, real-time Haze glass, solid opaque sheets, Google Fonts (tnum), 120fps motion & SoundPool audio.",
+  "logo": "assets/hero-banner.png",
   "suggestedPrompts": [
-    "Apply the Orion M3E Compose UI design system and 5-mode theme engine to my Android app",
-    "Build a Bento settings hub with a solid opaque Look & Feel sheet and Haze frosted dock",
-    "Audit my Compose UI for light mode contrast, modal sheet bleed-through, and tnum numerals"
+    "Apply the Material 3 Expressive Theme system (5-mode animated theme engine + Bento surfaces) to my Android Compose app",
+    "Build a solid opaque Look & Feel modal sheet with blurred backdrop and a real-time Haze frosted floating dock",
+    "Audit my Jetpack Compose UI for light mode contrast, modal bleed-through, monospace numerals, and 120fps motion"
   ],
   "author": {
     "name": "shreyansh-deb",
     "url": "https://github.com/shreyansh-deb"
   },
   "keywords": [
-    "android",
+    "material-3-expressive",
+    "material-you",
     "jetpack-compose",
-    "material-3",
-    "m3e",
+    "android",
+    "kotlin",
     "theme-engine",
-    "haze",
+    "haze-glass",
     "bento-ui",
     "antigravity-skill"
   ],
-  "homepage": "https://github.com/shreyansh-deb/orion-m3e-compose-ui",
-  "repository": "https://github.com/shreyansh-deb/orion-m3e-compose-ui",
+  "homepage": "https://github.com/shreyansh-deb/material-3-expressive-theme",
+  "repository": "https://github.com/shreyansh-deb/material-3-expressive-theme",
   "license": "MIT"
 }
