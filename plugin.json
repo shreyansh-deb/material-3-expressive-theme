@@ -1,0 +1,28 @@
+{
+  "name": "orion-m3e-compose-ui",
+  "displayName": "Orion M3E Compose UI",
+  "version": "1.0.0",
+  "description": "Orion-Store-inspired Material 3 Expressive (M3E) Jetpack Compose UIs for Android apps with a 5-mode animated theme engine (OLED, Dark, Dusk, Light, System), 5 tonal Bento palettes, Google Fonts with tabular numerals (tnum), real-time Haze frosted glass with solid opaque blurred-backdrop sheets, organic scalloped/clover shapes, 120fps render-layer motion, scroll-safe hold gestures, and procedural SoundPool + haptic feedback.",
+  "suggestedPrompts": [
+    "Apply the Orion M3E Compose UI design system and 5-mode theme engine to my Android app",
+    "Build a Bento settings hub with a solid opaque Look & Feel sheet and Haze frosted dock",
+    "Audit my Compose UI for light mode contrast, modal sheet bleed-through, and tnum numerals"
+  ],
+  "author": {
+    "name": "shreyansh-deb",
+    "url": "https://github.com/shreyansh-deb"
+  },
+  "keywords": [
+    "android",
+    "jetpack-compose",
+    "material-3",
+    "m3e",
+    "theme-engine",
+    "haze",
+    "bento-ui",
+    "antigravity-skill"
+  ],
+  "homepage": "https://github.com/shreyansh-deb/orion-m3e-compose-ui",
+  "repository": "https://github.com/shreyansh-deb/orion-m3e-compose-ui",
+  "license": "MIT"
+}
