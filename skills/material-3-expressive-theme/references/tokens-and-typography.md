@@ -140,3 +140,12 @@ fun tabularMetricStyle(
     fontFeatureSettings = "tnum",
 )
 ```
+
+---
+
+## 6. Web / HTML Token Parity
+
+When applying this system to Web/HTML interfaces:
+- Map the 5 theme modes (`oled`, `dark`, `dusk`, `light`, `system` via `prefers-color-scheme`) to CSS custom properties (`--canvas`, `--card`, `--elevated`, `--nested-pill`, `--sheet-container`, `--sheet-field`, `--text`, `--text-muted`, `--primary`, `--on-primary`) transitioning smoothly with `transition: background-color 220ms cubic-bezier(0.4, 0, 0.2, 1), color 220ms cubic-bezier(0.4, 0, 0.2, 1)` (respecting `prefers-reduced-motion`).
+- Load `Plus Jakarta Sans`, `Outfit`, and `Space Grotesk` via Google Fonts and apply `font-variant-numeric: tabular-nums; font-feature-settings: "tnum";` to all metrics, badges, timers, and readouts (never `monospace`).
+- Never draw stiff `1px solid` grey borders on Bento cards; rely on tonal canvas-to-card contrast and diagonal linear-gradient Bento tiles.

@@ -63,27 +63,45 @@ inside a `LazyColumn`:
 
 Generate tactile feedback procedurally on `Dispatchers.IO` with **zero external `.mp3`/`.ogg` assets**:
 
-- **Pipeline:** Synthesize 44,100 Hz 16-bit mono PCM buffers -> 2-pole Butterworth low-pass filter
-  at `2,200 Hz` (`Q = 0.7071`) -> 4ms tail fade -> normalize peak (`0.45..0.62`) -> write 44-byte
-  RIFF/WAVE headers into `cacheDir/<versioned_sfx_dir>/` -> preload into `SoundPool` (`maxStreams = 6`,
-  `AudioAttributes.USAGE_MEDIA`, `CONTENT_TYPE_SONIFICATION`) with `setOnLoadCompleteListener`
-  replay guard (`<= 450ms`) so first-frame taps aren't dropped.
+- **Pipeline:** Synthesize 44,100 Hz 16-bit mono PCM buffers with raised-cosine attack (`2–8ms`) +
+  exponential decay -> 2-pole Butterworth low-pass filter per bank (`Q = 0.7071`; `2,200 Hz` Droplet,
+  `1,800 Hz` Wood, `2,900 Hz` Glass) -> `4ms` post-filter tail fade -> normalize peak (`0.55..0.65`) ->
+  write 44-byte RIFF/WAVE headers into `cacheDir/<versioned_sfx_dir>/` -> preload into `SoundPool`
+  (`maxStreams = 6`, `AudioAttributes.USAGE_MEDIA`, `CONTENT_TYPE_SONIFICATION`) with
+  `setOnLoadCompleteListener` replay guard (`<= 450ms`) so first-frame taps aren't dropped.
 - **Gain Curve:** Default `soundVolume = 0.70f`; pass `volume.pow(1.25f)` to `SoundPool.play(...)`
   so lower slider levels remain clearly audible on small mobile speakers without harsh clipping.
-- **3 Sound Profiles:** Shift pitch multiplier across `WOOD` (`0.94`, `0.9x` 2nd + `0.05` 3rd harmonic), `DROPLET` (`1.00`), and `GLASS` (`1.05`, `1.1x` 2nd + `0.04` 3rd harmonic) — all capped under the `2,200 Hz` low-pass filter so highs stay velvety.
-- **Mobile-Speaker Sweet-Spot Palette (`360–920 Hz`):**
-  1. `playSoftTap()`: Cushioned pop `480 -> 310 Hz` over `32ms`, peak `0.52`, synced `EFFECT_TICK`.
-  2. `playToggle(isOn)`: Wooden bubble switch `420 -> 640 Hz` (`ON`, `0.58`) / `540 -> 360 Hz`
-     (`OFF`, `0.54`) over `50ms`, synced `EFFECT_CLICK`.
-  3. `playTabSelect(index)`: Pentatonic felt-marimba `440` (`A4`), `494` (`B4`), `554` (`C#5`),
-     `659 Hz` (`E5`) with `0.18` 2nd harmonic over `65ms`, peak `0.56`, synced `EFFECT_TICK`.
-  4. `playHydrationDroplet()`: Exponential upward bloop `420 -> 860 Hz` over `80ms` with subtle
-     2nd-harmonic bubble resonance, peak `0.62`, synced `EFFECT_CLICK`.
-  5. `playHabitComplete()`: Ascending warm kalimba two-note chime (`659 Hz E5 -> 987 Hz B5`,
-     staggered `65ms`, `260ms` bloom/decay), peak `0.62`, synced `EFFECT_DOUBLE_CLICK`.
-  6. `playDetentTick()`: Watch-crown micro-tick `520 -> 360 Hz` over `16ms`, peak `0.45`, synced
-     `EFFECT_TICK` (for slider steps, pager settles, 500ms hold ticks).
-  7. `playUndoOrDelete()`: Soft downward thud `520 -> 360 Hz` over `75ms`, peak `0.54`, synced
-     `EFFECT_TICK`.
-- Lockstep tactile feedback (`HapticsEngine`) still triggers its haptic pulse when `hapticsEnabled`
-  is true even if `soundEnabled` is muted.
+### 3 Acoustically Distinct WAV Banks & Interaction Palette
+
+Generate separate WAV banks per profile off the main thread (`Dispatchers.IO`) rather than tweaking playback rate on one sound:
+
+- **`DROPLET` (Water Acoustics — `2,200 Hz` 2-pole LPF):**
+  * Smooth exponential pitch glides (`380 Hz -> 880 Hz` upward bubble resonance for primary actions / droplets, `340 Hz -> 560 Hz` toggle ON, `520 Hz -> 310 Hz` toggle OFF).
+- **`WOOD` (Bamboo / Marimba Percussion — `1,800 Hz` 2-pole LPF):**
+  * Combines a `4ms` band-passed noise mallet strike (`900 Hz – 1,400 Hz`), damped sine fundamental, and a `2.76x` marimba overtone at `0.22` amplitude with dry `35ms–65ms` decay and zero upward pitch sweep.
+- **`GLASS` (Velvety Frosted Crystal — `2,900 Hz` 2-pole LPF):**
+  * Layered pure harmonics (`1.0x` + `2.42x` at `0.28` amplitude + `3.85x` at `0.10` amplitude) with a delicate `3ms` attack and airy `110ms–220ms` decay so highs shimmer softly and never pierce or sound metallic.
+
+**7 Interaction Triggers (Phone-Speaker Sweet Spot `360–920 Hz`, `2–8ms` raised-cosine attack, `0.55–0.65` WAV peaks):**
+1. `playSoftTap()`: Cushioned tap (`32ms`–`45ms`), `EFFECT_TICK`.
+2. `playToggle(isOn)`: Directional ON/OFF pair (`45ms`–`60ms`), `EFFECT_CLICK`.
+3. `playTabSelect(index)`: Pentatonic progression across bottom tabs (`440 Hz` A4, `494 Hz` B4, `554 Hz` C#5, `659 Hz` E5), `EFFECT_TICK`.
+4. `playPrimaryAction()` / droplet action: Signature upward bubble/mallet/crystal cue per active bank (`80ms`–`140ms`), `EFFECT_CLICK`.
+5. `playComplete()`: Warm mid-register dual-tone bloom (`E5 -> B5` staggered `65ms`, `220ms`–`260ms`), gentle double-pulse (`EFFECT_DOUBLE_CLICK`).
+6. `playDetentTick()`: Ultra-short precision watch-crown tick (`16ms`), `EFFECT_TICK` (slider steps, pager settles, `500ms` hold ticks).
+7. `playUndoOrDelete()`: Soft downward muted two-note cue (`75ms`), `EFFECT_TICK`.
+
+**Profile Preview Rule:** Tapping a sound profile chip in Settings must synchronously update the active `SoundProfile` inside the sound engine FIRST and immediately play that newly selected profile's signature preview cue (never fire the old profile's generic click).
+
+Lockstep `HapticsEngine` still triggers its synced `VibrationEffect` (`EFFECT_TICK` / `EFFECT_CLICK` / double-pulse; `HapticFeedback` fallback below API 29) when `hapticsEnabled == true` even if `soundEnabled` is muted.
+
+---
+
+## 4. Common UI & Audio Gotchas
+
+- **Modal bleed-through:** Applying `Haze` or semi-transparent backgrounds to `ModalBottomSheet` lets unblurred background cards show through forms; keep sheets `1.0f` opaque and blur the root screen behind them instead.
+- **Silent or harsh audio:** Raw `AudioTrack` or system touch-sound audio fails silently; sub-300 Hz vanishes on phone speakers; unfiltered >3 kHz highs screech. Always use `SoundPool` on `USAGE_MEDIA` with `360–920 Hz` cached WAVs and bump cache directory versions on every DSP change.
+- **Stale profile preview:** Playing a button's default click sound before updating the active profile makes switching between `Droplet`, `Wood`, and `Glass` sound identical.
+- **Broken Light Mode:** Hardcoded dark hex colors inside onboarding cards, preview tiles, or sheet containers break Light contrast; derive all colors dynamically from theme tokens.
+- **Cramped Bento cards:** Placing 4-option segmented pills inside narrow 2-column Bento tiles causes messy wrapping; place multi-segment controls inside full-width cards or opaque modal sheets.
+- **Gesture hijacking:** Naive long-press handlers inside a `LazyColumn` ruin scrolling; cancel hold state immediately when pointer travel exceeds `viewConfiguration.touchSlop`.

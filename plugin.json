@@ -1,13 +1,13 @@
 {
   "name": "material-3-expressive-theme",
   "displayName": "Material 3 Expressive Theme",
-  "version": "1.1.0",
-  "description": "Material 3 Expressive (M3E) Jetpack Compose UI theme & design system for Android \u2014 5 animated theme modes, tonal Bento cards, real-time Haze glass, solid opaque sheets, Google Fonts (tnum), 120fps motion & SoundPool audio.",
+  "version": "1.2.0",
+  "description": "Material 3 Expressive (M3E) Android Jetpack Compose & Web UI design system \u2014 5 animated theme modes, borderless tonal Bento cards, live Haze/CSS glass, opaque blurred-backdrop sheets, Plus Jakarta Sans (tnum), 3 procedural SoundPool WAV banks & 120fps motion.",
   "logo": "assets/hero-banner.png",
   "suggestedPrompts": [
-    "Apply the Material 3 Expressive Theme system (5-mode animated theme engine + Bento surfaces) to my Android Compose app",
-    "Build a solid opaque Look & Feel modal sheet with blurred backdrop and a real-time Haze frosted floating dock",
-    "Audit my Jetpack Compose UI for light mode contrast, modal bleed-through, monospace numerals, and 120fps motion"
+    "Apply Material 3 Expressive Theme (5-mode animated theme engine, Bento tiles, Haze glass) to this Android or Web UI",
+    "Build a solid opaque Look & Feel modal sheet with blurred backdrop and a real-time frosted floating dock",
+    "Audit my Compose UI for light mode contrast, modal bleed-through, tnum numerals, and synchronous SoundPool profile previews"
   ],
   "author": {
     "name": "shreyansh-deb",
@@ -18,6 +18,7 @@
     "material-you",
     "jetpack-compose",
     "android",
+    "web-ui",
     "kotlin",
     "theme-engine",
     "haze-glass",

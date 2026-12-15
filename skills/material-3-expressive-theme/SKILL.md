@@ -1,19 +1,20 @@
 ---
 name: material-3-expressive-theme
 description: >-
-  Design and build Material 3 Expressive (M3E) Jetpack Compose UIs for Android apps with a
-  5-mode animated theme engine (OLED, Dark, Dusk, Light, System), 5 tonal Bento palettes, Google
-  Fonts with tabular numerals (tnum), real-time Haze frosted glass with solid opaque
-  blurred-backdrop sheets, organic scalloped/clover shapes, 120fps render-layer motion, scroll-safe
-  hold gestures, and procedural SoundPool + haptic feedback. Use whenever designing, theming,
-  styling, building, or auditing an Android Compose UI, theme system, floating dock, modal sheet,
-  adaptive icon, splash screen, or Glance widget.
+  Design and build Material 3 Expressive Android and web interfaces featuring borderless tonal Bento
+  cards, 5 animated theme modes (OLED to Light), live frosted and transparent glass, Plus Jakarta
+  Sans tabular typography, distinct procedural tactile audio synced with haptics, and 120fps fluid
+  motion. Use whenever creating, styling, auditing, or overhauling an Android Jetpack Compose or
+  web UI, theme engine, design system, component library, screen layout, floating dock, modal
+  sheet, adaptive icon, splash screen, or Glance widget where polished physical craft and zero
+  generic AI-slop templates are required.
 ---
 
 # Material 3 Expressive Theme — Complete System Reference
 
 Self-contained engineering & design specification for building flagship Material 3 Expressive
-(M3E) Android apps in Kotlin + Jetpack Compose.
+(M3E) interfaces across Native Android (Kotlin + Jetpack Compose) and Web/HTML that feel warm,
+physical, calm, and responsive at 120fps with zero generic AI-slop wireframes.
 
 ---
 
@@ -27,11 +28,12 @@ Self-contained engineering & design specification for building flagship Material
    Google Fonts in sentence case with generous `20.dp–24.dp` card padding, applying
    `fontFeatureSettings = "tnum"` ONLY on numeric metrics, timers, counts, and percentages.
 3. **Zero Unicode Emojis:** Use `androidx.compose.material:material-icons-extended` (`Icons.Rounded`
-   and `Icons.AutoMirrored.Rounded`) for every icon across UI strings, chips, buttons, and headers.
-4. **Zero Developer Jargon:** Never expose `"Phase 1/2/3/4"`, `"Room"`, `"KSP"`, `"In-Memory"`,
-   `"Test Synth"`, `"UsageStatsManager"`, or `"Developer Tools"` in any consumer UI copy, cards,
-   or onboarding text. Keep only clean consumer actions (e.g., a subtle `Replay Tutorial` row inside
-   Settings).
+   and `Icons.AutoMirrored.Rounded`) inside tinted circles or organic badges for every icon across
+   UI strings, chips, buttons, and headers.
+4. **Zero Developer Jargon or Slop Templates:** Never expose `"Phase 1/2/3/4"`, `"Room"`, `"KSP"`,
+   `"In-Memory"`, `"Test Synth"`, `"UsageStatsManager"`, `"Developer Tools"`, or placeholder lorem
+   ipsum in any user-facing copy, cards, or onboarding screens. Keep only clean consumer actions
+   (e.g., a subtle `Replay Tutorial` row inside Settings).
 5. **100% Dynamic Theme & Full Light-Mode Parity:** NEVER hardcode dark inks, `#FFFFFF` text on light
    cards, or static dark containers. Every card, icon, pill, preview card, and bottom sheet must read
    cleanly from `MaterialTheme.colorScheme` and your extended `CompositionLocal` colors across all 5
@@ -256,6 +258,11 @@ Use `Haze` **only** on floating elements inside the same Activity window sharing
 | `TRANSPARENT` | `14.dp` | `0.52f` | `0.76f` | `White 24%` → `White 6%` | `0.02f` |
 
 - Always check `blurEnabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && motion.performanceMode != PerformanceMode.LITE` inside `.hazeEffect(state, style) { blurEnabled = ... }`.
+- **Web / HTML Glass & Theme Parity:** Map all 5 modes (`oled`, `dark`, `dusk`, `light`, `system`
+  via `prefers-color-scheme`) to CSS custom properties with `220ms cubic-bezier(0.4, 0, 0.2, 1)`
+  transitions, apply `backdrop-filter: blur(22px)` (`FROSTED`, `0.78` alpha) or `blur(14px)`
+  (`TRANSPARENT`, `0.52` alpha) plus `inset 0 1px 0 rgba(255,255,255,0.22)` top rim on floating
+  bars, keep overlays opaque over a blurred root wrapper, and set `font-variant-numeric: tabular-nums; font-feature-settings: "tnum";` on metrics.
 
 ---
 
@@ -314,14 +321,14 @@ Use `Haze` **only** on floating elements inside the same Activity window sharing
     + `tabularMetricStyle` percentage readout. Reuse a single `remember { Path() }` (`stepPx = 2f`,
     `4f` in `LITE`) strictly inside the leaf `Canvas` so parent cards never recompose!
 
-### 6.5 `SettingsScreen` & `AppearanceSheet` Layout Patterns
+### 6.5 `SettingsScreen`, `AppearanceSheet` & Low-Friction UX Patterns
 - **`SettingsScreen`:** Header → **2x3 Quick Toggles Pill Grid** (`Theme`, `Sound`, `Haptics`, `Glass`,
   `Motion`, `Text` — 2 rows of 3 borderless tonal `CircleShape`/`20.dp` pills) → full-width tonal
   **Look & Feel** hero card (with 3-dot palette swatch preview + active theme/font summary) →
   full-width **Sound & Haptics** tonal card (`SoundProfile` single-row 3-way segmented pill + 4
-  interactive SFX test pills `Droplet`, `Toggle`, `Tab`, `Chime` + slider) → **Performance &
-  Motion** Bento card (with `ExpressiveSwitch` + modal sheet for `Auto | Lite | Balanced | Boost`) →
-  clean grouped card (`Permissions & Reliability`, `Replay Tutorial`, `Reset Preferences`).
+  interactive SFX test pills + volume slider) → **Performance & Motion** Bento card (with
+  `ExpressiveSwitch` + modal sheet for `Auto | Lite | Balanced | Boost`) → clean grouped card
+  (`Permissions & Reliability`, `Replay Tutorial`, `Reset Preferences`).
 - **`AppearanceSheet` (100% solid opaque):**
   1. Horizontal row of **Miniature Wireframe Theme Mode Cards** (`86.dp` wide, `66.dp` mini preview
      rendering each mode's exact `wireCanvas`, accent header strip, `wireCard`, and 3-dot `wirePill`!)
@@ -333,6 +340,17 @@ Use `Haze` **only** on floating elements inside the same Activity window sharing
      (`Solid` | `Frosted` | `Transparent` with live 1-line description).
   5. **Dock Size (`85%–115%`, `5` steps / `0.05f` snaps) & Text Scale (`85%–120%`, `6` steps / `0.05f`
      snaps) Expressive Sliders** firing `playDetentTick()` on step change.
+- **Auto-Derive Obvious Inputs:** Infer contextual groupings automatically from primary inputs
+  (e.g., resolve `Morning` / `Afternoon` / `Evening` / `Night` buckets directly from a picked time
+  inside a subtle non-interactive readout pill next to the time) instead of cluttering forms with
+  duplicate manual period chips.
+- **Clean 3-Column Permission Rows:** Render permissions using `[40.dp tinted Rounded-icon circle]`
+  → `[Modifier.weight(1f) title + brief plain-English reason]` → `[fixed-width single-line Grant /
+  Granted pill]`. Never wrap secondary tag chips beside titles.
+- **Skippable Onboarding Viewport Layout:** Keep an always-visible `Skip` pill in the top-right
+  corner on every page, place scrollable body content inside `Modifier.weight(1f)`, and keep pager
+  indicators + bottom CTAs inside a separate `navigationBarsPadding()` footer column so buttons never
+  overlap page content.
 
 ---
 
@@ -384,17 +402,17 @@ guarantee warm, crisp, soothing feedback on every phone speaker.
 
 ### 8.1 Audio Pipeline & Pitfall Fixes
 1. **Cache Directory Versioning:** Write `.wav` files on `Dispatchers.IO` into a versioned cache folder
-   (e.g. `cacheDir/cadence_sfx_v3/`) and delete old cache dirs on startup so DSP tuning changes
-   take effect immediately on upgrade without stale cached WAVs.
+   (e.g. `cacheDir/sfx_v4/`) and delete old cache dirs on startup so DSP tuning changes take effect
+   immediately on upgrade without stale cached WAVs.
 2. **Valid 44-Byte RIFF/WAVE Header + `44,100 Hz` 16-bit Mono PCM:**
    `"RIFF"`, `36 + dataBytes`, `"WAVEfmt "`, `16` (PCM), `1` (PCM format), `1` (mono), `44100`,
    `88200` byteRate, `2` blockAlign, `16` bitsPerSample, `"data"`, `dataBytes`.
 3. **Warm DSP Filtering & Envelopes (Zero Harsh Highs / Clicks):**
-   - Generate waves in the **mobile-speaker sweet spot (`360–920 Hz`)** so small phone speakers
-     project warm body without sub-300Hz inaudibility or >3kHz screech.
-   - Smooth **raised-cosine Hann attack (`2–4ms`)** + **exponential decay** + **cosine release (`4–15ms`)**.
-   - Filter every buffer through a **2-pole Butterworth low-pass filter (`cutoff = 2,200 Hz`, `Q = 0.7071`)**,
-     followed by a `4ms` post-filter tail fade, then normalize peaks cleanly (`0.45..0.62`).
+   - Keep fundamentals in the **mobile-speaker sweet spot (`360–920 Hz`)** so phone speakers project
+     warm body without sub-300 Hz inaudibility or >3 kHz screech.
+   - Smooth **raised-cosine Hann attack (`2–8ms`)** + **exponential decay** + **cosine release**.
+   - Filter every buffer through a **2-pole Butterworth low-pass filter (`Q = 0.7071`)** tuned per
+     sound bank, followed by a `4ms` post-filter tail fade, then normalize WAV peaks (`0.55..0.65`).
 4. **Race-Free `SoundPool` Loading & Speaker Gain Curve:**
    - Configure `SoundPool.Builder().setMaxStreams(6)` with `AudioAttributes.USAGE_MEDIA` and
      `CONTENT_TYPE_SONIFICATION`.
@@ -403,29 +421,39 @@ guarantee warm, crisp, soothing feedback on every phone speaker.
    - Default `soundVolume = 0.70f` and apply **`volume.pow(1.25f)`** (avoid `volume^2`, which crushes
      mid-low sliders into silence).
 5. **Lockstep `HapticsEngine`:**
-   Even when `soundEnabled == false`, trigger haptic pulse on interaction when `hapticsEnabled == true`
-   (using `VibrationEffect.createPredefined` on API 29+ with safe `VibrationEffect.createOneShot` /
-   `createWaveform` fallbacks for API 26–28):
+   Pair every sound trigger with synced `VibrationEffect` micro-haptics (and continue triggering
+   haptics when `soundEnabled == false && hapticsEnabled == true`, using `VibrationEffect.createPredefined`
+   on API 29+ and `createOneShot` / `createWaveform` fallbacks for API 26–28):
    - `TICK`: `EFFECT_TICK` (`10ms`, amp `55`)
    - `CLICK`: `EFFECT_CLICK` (`14ms`, amp `90`)
    - `DOUBLE_CLICK`: `EFFECT_DOUBLE_CLICK` (`0,14,44,18`ms double pulse, amps `95/145`)
    - `HEAVY_CLICK`: `EFFECT_HEAVY_CLICK` (`22ms`, amp `140`)
 
-### 8.2 Exact 7-Sound Palette & 3 Profiles
-- **Profiles:** `WOOD` (`0.94x` pitch, `0.9x` 2nd + `0.05` 3rd harmonic), `DROPLET` (`1.00x`, clean 2nd
-  harmonic), `GLASS` (`1.05x`, `1.1x` 2nd + `0.04` 3rd harmonic — still capped under `2,200 Hz` LPF).
-- **Sounds (`freq * profileMult`):**
-  1. `playSoftTap()`: `480 -> 310 Hz` over `32ms`, exp `-64t`, peak `0.52`, `TICK`.
-  2. `playToggle(isOn)`: `420 -> 640 Hz` (`ON`, `0.58`) / `540 -> 360 Hz` (`OFF`, `0.54`) over `50ms`, `CLICK`.
-  3. `playTabSelect(i)`: Pentatonic felt-marimba `440` (`A4`), `494` (`B4`), `554` (`C#5`), `659 Hz` (`E5`),
-     `0.18` 2nd harmonic, `65ms`, peak `0.56`, `TICK`.
-  4. `playHydrationDroplet()`: Exponential upward bloop `420 -> 860 Hz` over `80ms` + `0.12` bubble
-     resonance `sin(PI * norm) * sin(2 * phase)`, peak `0.62`, `CLICK`.
-  5. `playHabitComplete()`: Ascending kalimba chime (`659 Hz E5` -> `987 Hz B5`, staggered `65ms`, `260ms`
-     tail), peak `0.62`, `DOUBLE_CLICK`.
-  6. `playDetentTick()`: Watch-crown micro-tick `520 -> 360 Hz` over `16ms`, peak `0.45`, `TICK`.
-  7. `playUndoOrDelete()`: Soft downward two-note thud (`520 Hz` -> `360 Hz` at `34ms`, `75ms`), peak
-     `0.54`, `TICK`.
+### 8.2 3 Acoustically Distinct WAV Banks & Interaction Triggers
+Generate separate WAV banks per profile rather than tweaking playback rate on one sound:
+- **`DROPLET` (Organic Water Acoustics — `2,200 Hz` 2-pole LPF):**
+  Smooth exponential pitch glides (`380 Hz -> 880 Hz` upward bubble resonance for primary actions /
+  droplet logs, `340 Hz -> 560 Hz` toggle ON, `520 Hz -> 310 Hz` toggle OFF).
+- **`WOOD` (Bamboo / Marimba Percussion — `1,800 Hz` 2-pole LPF):**
+  Combines a `4ms` band-passed noise mallet strike (`900 Hz – 1,400 Hz`), damped sine fundamental,
+  and a `2.76x` marimba overtone at `0.22` amplitude with dry `35ms–65ms` decay and zero upward
+  pitch sweep.
+- **`GLASS` (Velvety Frosted Crystal — `2,900 Hz` 2-pole LPF):**
+  Layered pure harmonics (`1.0x` + `2.42x` at `0.28` amplitude + `3.85x` at `0.10` amplitude) with
+  a delicate `3ms` attack and airy `110ms–220ms` decay so tones stay warm and never metallic.
+
+**7 Wired Interaction Triggers:**
+1. `playSoftTap()` — cushioned tap, `TICK`.
+2. `playToggle(isOn)` — distinct ON/OFF pair, `CLICK`.
+3. `playTabSelect(index)` — subtle pentatonic progression across navigation tabs (`A4 / B4 / C#5 / E5`), `TICK`.
+4. `playPrimaryAction()` — signature cue for primary pill CTAs & core logging actions, `CLICK`.
+5. `playComplete()` — warm mid-register dual-tone bloom (`E5 -> B5` staggered `65ms`), `DOUBLE_CLICK`.
+6. `playDetentTick()` — ultra-short slider notch / pager / `500ms` hold pulse (`16ms`), `TICK`.
+7. `playUndoOrDelete()` — soft downward muted double-note cue, `TICK`.
+
+**Profile Preview Rule:** Tapping a sound profile chip in Settings MUST synchronously update the
+active `SoundProfile` inside the sound engine FIRST and immediately play that newly selected
+profile's signature preview sound (never play the old generic tap sound).
 
 ---
 
@@ -458,17 +486,22 @@ guarantee warm, crisp, soothing feedback on every phone speaker.
 
 ---
 
-## 10. Pre-Release UI Verification Checklist
+## 10. Gotchas
 
-- [ ] `FontFamily.Monospace` count across `app/src/main/java` == `0`; all metrics/timers use `tnum`.
-- [ ] Unicode emojis and dev-jargon (`Phase`, `Room`, `KSP`, `In-Memory`, `UsageStatsManager`) in UI
-  strings == `0`.
-- [ ] Cycle all 5 theme modes (`System`, `Light`, `Dusk`, `Dark`, `OLED`); verify `Light` cards, Bento
-  gradients, theme wireframes, and switches keep high-contrast ink.
-- [ ] Open every `ModalBottomSheet` in `OLED` and `Light`: confirm `100%` solid opaque surface, zero
-  background bleed-through, `0.62f` scrim, and blurred Activity backdrop (`14.dp` on `S+`).
-- [ ] Scroll cards beneath `FloatingAdaptiveDock`, FAB, `ExpressiveSnackbar`, and header utility pills
-  across `SOLID`, `FROSTED`, and `TRANSPARENT`: confirm single `hazeSource`, specular top rim, and
-  smooth `LITE` fallback.
-- [ ] Verify quick-tap hint (`< 350ms`), scroll cancellation (`> touchSlop`), `3s` hold-to-complete /
-  `1.5s` hold-or-Undo protection, and all 7 SFX + haptics across `Wood`, `Droplet`, and `Glass`.
+- **Modal bleed-through:** Applying `Haze` or semi-transparent backgrounds to `ModalBottomSheet` causes unblurred background cards to show straight through forms. Always keep modal sheets `1.0f` opaque and blur the root screen behind them instead.
+- **Silent or harsh audio:** Raw `AudioTrack` or system touch-sound audio often fails silently on phones; sub-300 Hz tones vanish on mobile speakers; unfiltered >3 kHz highs sound harsh. Always use `SoundPool` on `USAGE_MEDIA` with cached WAVs in the `360–920 Hz` sweet spot, and bump the cache folder version whenever synthesis code changes.
+- **Stale profile preview:** Playing a button's default click sound before updating the active `SoundProfile` makes switching between `Droplet`, `Wood`, and `Glass` sound identical. Update state synchronously first and play the new profile's signature preview cue.
+- **Broken Light Mode:** Hardcoded dark hex colors inside onboarding cards, preview tiles, or sheet containers break readability in Light Mode. Always derive card, border, and ink colors dynamically from theme tokens.
+- **Cramped Bento cards:** Placing 4-option segmented pills inside narrow 2-column Bento tiles causes messy text wrapping. Place multi-segment controls inside full-width cards or opaque modal sheets.
+- **Gesture hijacking:** Naive long-press handlers inside a `LazyColumn` ruin vertical scrolling. Always cancel hold progress immediately once pointer movement crosses `viewConfiguration.touchSlop`.
+
+---
+
+## 11. Pre-Release UI Verification Checklist
+
+- [ ] `FontFamily.Monospace` count across source code == `0`; all metrics/timers use `tnum`.
+- [ ] Unicode emojis, lorem ipsum, and dev-jargon (`Phase`, `Room`, `KSP`, `In-Memory`, `UsageStatsManager`) in UI strings == `0`.
+- [ ] Cycle all 5 theme modes (`System`, `Light`, `Dusk`, `Dark`, `OLED`); verify `Light` cards, Bento gradients, theme wireframes, and switches keep high-contrast ink.
+- [ ] Open every `ModalBottomSheet` in `OLED` and `Light`: confirm `100%` solid opaque surface, zero background bleed-through, `0.62f` scrim, and blurred Activity backdrop (`14.dp` on `S+`).
+- [ ] Scroll cards beneath `FloatingAdaptiveDock`, FAB, `ExpressiveSnackbar`, and header utility pills across `SOLID`, `FROSTED`, and `TRANSPARENT`: confirm single `hazeSource`, specular top rim, and smooth `LITE` fallback.
+- [ ] Verify clean 3-column permission rows, auto-derived time-of-day labels, non-overlapping skippable onboarding layout, quick-tap hint (`< 350ms`), scroll cancellation (`> touchSlop`), `3s` hold-to-complete / `1.5s` hold-or-Undo protection, and immediate distinct profile previews (`Droplet`, `Wood`, `Glass`).

@@ -2,8 +2,8 @@
 
 ## 1. Window-Aware Glass vs. Solid Opaque Modal Sheets
 
-### In-Window Floating Surfaces (`dev.chrisbanes.haze`)
-Dependencies: `dev.chrisbanes.haze:haze` + `dev.chrisbanes.haze:haze-materials`.
+### In-Window Floating Surfaces (`dev.chrisbanes.haze` / Web `backdrop-filter`)
+Dependencies (Android): `dev.chrisbanes.haze:haze` + `dev.chrisbanes.haze:haze-materials`. On Web, pair `backdrop-filter: blur(22px)` (`FROSTED`, `rgba(..., 0.78)`) or `blur(14px)` (`TRANSPARENT`, `rgba(..., 0.52)`) with `inset 0 1px 0 rgba(255,255,255,0.22)` vertical specular rims.
 - Place **strictly ONE** `Modifier.hazeSource(state = hazeState, key = "<tab>")` on the root
   scrollable container (`LazyColumn`) per tab/screen. Remove nested `hazeSource`s to prevent GPU
   overdraw.
@@ -108,6 +108,19 @@ Orion-style double-layered translucent halo behind the featured icon:
   (each dynamically shaded with that mode's exact canvas/card/pill/primary tokens), 8-lobe
   `ScallopedCookieShape` swatch selectors, Dynamic Color switch (API 31+), live font preview pills,
   3-way Glass selector, Dock Style mini-mockups, and Dock Size / Text Size sliders with step ticks.
+- **Synchronous Sound Profile Selector:** Tapping `Droplet`, `Wood`, or `Glass` inside Settings must
+  update the active profile synchronously inside the sound engine FIRST and immediately play that
+  selected profile's signature cue (never fire the generic stale tap sound).
+
+### Intentional Low-Clutter Screen & Form Patterns
+- **Auto-Derive Obvious Inputs:** Infer derived buckets automatically from primary inputs (e.g.,
+  derive `Morning` / `Afternoon` / `Evening` / `Night` dynamically from a selected reminder time via a
+  live non-interactive pill readout) instead of cluttering forms with duplicate manual period chips.
+- **Clean 3-Column Permission Rows:** `[40.dp tinted Rounded-icon circle]` → `[Modifier.weight(1f) title + concise plain-English why-needed sentence]` → `[fixed-width single-line Grant / Granted pill]`. Never wrap secondary tag chips beside permission titles.
+- **Skippable Onboarding Viewport Layout:** Keep an always-visible `Skip` pill anchored in the
+  top-right corner on every page, wrap scrollable page content in `Modifier.weight(1f)`, and keep
+  page indicators + bottom CTAs inside a separate `navigationBarsPadding()` footer column so buttons
+  never overlap body cards on smaller displays.
 
 ---
 

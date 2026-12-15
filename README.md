@@ -5,12 +5,12 @@
 <h1 align="center">Material 3 Expressive Theme</h1>
 
 <p align="center">
-  <strong>A flagship Material 3 Expressive (M3E) design system &amp; engineering specification for Kotlin + Jetpack Compose.</strong>
+  <strong>A flagship Material 3 Expressive (M3E) design system &amp; engineering specification for Android (Jetpack Compose) and Web UIs.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Kotlin-2.0%2B-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin 2.0+" />
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose Material 3" />
+  <img src="https://img.shields.io/badge/Jetpack%20Compose%20%26%20Web-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose and Web Material 3" />
   <img src="https://img.shields.io/badge/Android-API%2026%E2%80%9335-3DDC84?style=for-the-badge&logo=android&logoColor=0B2616" alt="Android API 26-35" />
   <img src="https://img.shields.io/badge/Antigravity-Skill%20%26%20Plugin-B4B8FF?style=for-the-badge" alt="Antigravity Skill & Plugin" />
   <img src="https://img.shields.io/badge/License-MIT-246D48?style=for-the-badge" alt="MIT License" />
@@ -18,7 +18,7 @@
 
 ---
 
-**Material 3 Expressive Theme** packages a complete, battle-tested Android UI architecture into an AI-ready **Antigravity Skill & Plugin** as well as a clean standalone reference guide. Instead of generic grey wireframe cards, silent taps, or bleeding modal sheets, it gives any Jetpack Compose app borderless tonal Bento surfaces, live `Haze` backdrop blur, zero-bleed opaque bottom sheets, editorial Google Fonts with tabular numerals (`tnum`), 120fps render-layer animations, and procedural `SoundPool` tactile feedback.
+**Material 3 Expressive Theme** builds interfaces that feel warm, physical, calm, and responsive at 120fps across both **Android (Jetpack Compose)** and **Web/HTML**, eliminating sterile flat wireframes and generic UI templates. It pairs borderless tonal Bento cards with live backdrop-blur glass, zero-bleed opaque sheets, `Plus Jakarta Sans` tabular (`tnum`) typography, low-friction UX rules, and 3 acoustically distinct procedural `SoundPool` audio banks synced with haptics.
 
 ---
 
@@ -59,14 +59,18 @@ Android `ModalBottomSheet` runs in a separate `DialogWindow`, meaning `Haze` bac
 
 ---
 
-### 3. Editorial Typography (`tnum`), 120fps Motion & Procedural SoundPool
+### 3. Editorial Typography (`tnum`), 120fps Motion & 3 Procedural Sound Banks
 
-- **Zero Monospace Overuse:** Curated Google Fonts (**Plus Jakarta Sans**, **Outfit**, **Space Grotesk**, **System**) with `fontFeatureSettings = "tnum"` on numeric metrics, sliders, and progress readouts (`0.85x – 1.20x` scaling) plus bundled `res/font/*.ttf` offline fallbacks.
-- **120fps Render-Layer Discipline:** Peak `preferredDisplayModeId` refresh rate selection, stable `LazyColumn` keys/contentTypes/`animateItem`, `graphicsLayer` press-scale, leaf-isolated `WavyProgressIndicator` sine canvas, and scroll-safe `3,000ms` press-and-hold gestures.
-- **Zero-Asset Procedural Audio (`SoundPool` + `VibrationEffect`):** Synthesizes 44.1 kHz mono `.wav` effects filtered through a `2,200 Hz` 2-pole Butterworth low-pass (`playSoftTap`, `playToggle`, `playTabSelect`, `playHydrationDroplet`, `playHabitComplete`, `playDetentTick`, `playUndoOrDelete`) across `Droplet`, `Wood`, and `Glass` sound profiles.
+- **Zero Monospace Overuse:** Curated Google Fonts (**Plus Jakarta Sans**, **Outfit**, **Space Grotesk**, **System**) with `fontFeatureSettings = "tnum"` on numeric metrics, sliders, and progress readouts (`0.85x – 1.20x` scaling) plus bundled `res/font/*.ttf` offline fallbacks. Zero Unicode emojis anywhere.
+- **120fps Render-Layer Motion & Low-Friction UX:** Peak `preferredDisplayModeId` refresh rate selection, stable `LazyColumn` keys/contentTypes/`animateItem`, `graphicsLayer` press-scale, scroll-safe `3,000ms` hold gestures (`touchSlop` cancellation), clean 3-column Permission Rows, auto-derived contextual inputs (like Morning/Afternoon/Evening/Night buckets from time), and skippable `navigationBarsPadding()` onboarding layouts.
+- **3 Acoustically Distinct WAV Banks (`SoundPool` on `USAGE_MEDIA` + Synced `VibrationEffect`):**
+  - **`Droplet`** (`2,200 Hz` LPF): Organic water pitch glides (`380 -> 880 Hz` bubble resonance, `340 -> 560 Hz` / `520 -> 310 Hz` toggles).
+  - **`Wood`** (`1,800 Hz` LPF): Hollow bamboo/marimba percussion combining a `4ms` band-passed noise mallet (`900–1,400 Hz`), damped sine, and `2.76x` overtone with dry `35–65ms` decay.
+  - **`Glass`** (`2,900 Hz` LPF): Frosted crystal shimmer layering `1.0x + 2.42x + 3.85x` harmonics with delicate `3ms` attack and airy `110–220ms` decay.
+  - **Synchronous Profile Preview Rule:** Switching sound profiles updates state synchronously first and plays the newly chosen profile's signature preview cue right away.
 
 <p align="center">
-  <img src="assets/typography-motion-audio.png" alt="Google Fonts Typography with Tabular Numerals, 120fps Motion, and SoundPool Synthesis" width="100%" />
+  <img src="assets/typography-motion-audio.png" alt="Google Fonts Typography with Tabular Numerals, 120fps Motion, and 3 Distinct SoundPool WAV Banks" width="100%" />
 </p>
 
 ---
@@ -79,7 +83,16 @@ Android `ModalBottomSheet` runs in a separate `DialogWindow`, meaning `Haze` bac
 | **Typography** | Google Fonts (`Plus Jakarta Sans`, `Outfit`, `Space Grotesk`), GMS certs, `tnum` helper | [`font_certs.xml`](skills/material-3-expressive-theme/resources/font_certs.xml) |
 | **Glass & Sheets** | `Haze` `Solid`/`Frosted`/`Transparent`, specular rims, `1.0f` opaque sheets + root blur | [`glass-sheets-and-components.md`](skills/material-3-expressive-theme/references/glass-sheets-and-components.md) |
 | **Components** | `FloatingAdaptiveDock`, `ExpressiveSnackbar`, `ExpressiveSwitch`, `WavyProgressIndicator`, Glance widget, adaptive icon & splash | [`glass-sheets-and-components.md`](skills/material-3-expressive-theme/references/glass-sheets-and-components.md) |
-| **Motion & Audio** | Peak Hz, `graphicsLayer` scale, scroll-safe 3s holds, Butterworth `SoundPool` + haptics | [`motion-gestures-and-sound.md`](skills/material-3-expressive-theme/references/motion-gestures-and-sound.md) |
+| **Motion & Audio** | Peak Hz, `graphicsLayer` scale, scroll-safe 3s holds, 3 WAV `SoundPool` banks + haptics | [`motion-gestures-and-sound.md`](skills/material-3-expressive-theme/references/motion-gestures-and-sound.md) |
+| **UX & Web Parity** | 3-col permission rows, auto-derived buckets, skippable onboarding, CSS variables + `backdrop-filter` | [`SKILL.md`](skills/material-3-expressive-theme/SKILL.md) |
+
+### Common Pitfalls Prevented Out of the Box
+
+- **Modal bleed-through** (`1.0f` opaque sheet surfaces + root Activity `14.dp` blur)
+- **Silent or harsh audio** (`USAGE_MEDIA` `SoundPool`, `360–920 Hz` sweet spot, versioned WAV cache busting)
+- **Stale sound profile preview** (synchronous profile state update before playing preview cue)
+- **Broken Light Mode contrast** (100% dynamic tokens across every card, wireframe, and switch)
+- **Cramped Bento pills & gesture hijacking** (full-width segmented bars + `touchSlop` scroll cancellation)
 
 ---
 
