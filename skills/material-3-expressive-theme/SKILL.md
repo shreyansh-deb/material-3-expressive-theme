@@ -483,9 +483,10 @@ profile's signature preview sound (never play the old generic tap sound).
   [tokens-and-typography.md](./references/tokens-and-typography.md),
   [glass-sheets-and-components.md](./references/glass-sheets-and-components.md), and
   [motion-gestures-and-sound.md](./references/motion-gestures-and-sound.md).
-- **Focused Slash Commands:** Invoke targeted subsets via `/m3e-theme` (colors, palettes, Google
-  Fonts `tnum`), `/m3e-ui` (Bento layouts, `Haze` glass, opaque sheets, `120fps` components),
-  `/m3e-audio` (`SoundPool` WAV banks + synced haptics), or `/m3e-audit` (checklist & gotcha scan).
+- **Shortcut Slash Commands:** Invoke `/m3e` to import the entire system quickly, or target a
+  single layer via `/m3e-theme` (colors, palettes, Google Fonts `tnum`), `/m3e-ui` (Bento layouts,
+  `Haze` glass, opaque sheets, `120fps` components), `/m3e-audio` (`SoundPool` WAV banks + synced
+  haptics), or `/m3e-audit` (checklist & gotcha scan).
 
 ---
 

@@ -77,15 +77,16 @@ Android `ModalBottomSheet` runs in a separate `DialogWindow`, meaning `Haze` bac
 
 ## Slash Commands & Included Skills
 
-This repository ships both the **complete master specification** and **4 focused workflow slash commands** so you can trigger the full system or target a single layer cleanly:
+Use **`/m3e`** as a **universal short command** to import the entire Material 3 Expressive system at once—or trigger one of the compact part-specific commands (`~1.2 KB` each):
 
 | Command / Skill | Scope | Best When You Want To... |
 | :--- | :--- | :--- |
-| `/material-3-expressive-theme` | Full design system + deep references | Design or build an entire Android/Web app with every token, component, splash screen, adaptive icon & Glance widget |
-| `/m3e-theme` | Theme engine, palettes & typography | Implement or fix 5 theme modes, Bento gradients, Light Mode parity, Web CSS variables, and `Plus Jakarta Sans` (`tnum`) |
-| `/m3e-ui` | Bento layouts, glass & components | Build/overhaul screens with `Haze` glass docks, opaque blurred-backdrop sheets, wavy progress, `3s` holds & 120fps scroll |
-| `/m3e-audio` | Procedural `SoundPool` & haptics | Synthesize 44.1 kHz WAV banks (`Droplet`, `Wood`, `Glass`), fix silent/harsh audio, and wire synchronous previews |
+| **`/m3e`** *(Universal)* | **Full design system** | Import the complete Material 3 Expressive specification (themes, Bento UI, Haze glass, opaque sheets, 120fps, 3 WAV audio banks & gotchas) with one short command |
+| `/m3e-theme` | Theme engine, palettes & typography | Implement 5 theme modes, Bento gradients, Light Mode parity, Web CSS variables & `Plus Jakarta Sans` (`tnum`) |
+| `/m3e-ui` | Bento layouts, glass & components | Build screens with `Haze`/CSS glass docks, opaque blurred-backdrop sheets, wavy progress, `3s` holds & 120fps scroll |
+| `/m3e-audio` | Procedural `SoundPool` & haptics | Synthesize 44.1 kHz WAV banks (`Droplet`, `Wood`, `Glass`), fix silent/harsh audio & wire sync previews |
 | `/m3e-audit` | Full QA checklist & 6 Gotchas audit | Scan a codebase for `Monospace`, emojis, dev jargon, Light Mode bugs, modal bleed-through, or gesture hijacking |
+| `/material-3-expressive-theme` | Full master spec + references | Direct alias to the complete multi-file spec (`SKILL.md`, `references/*`, `font_certs.xml`) |
 
 ---
 
@@ -114,7 +115,7 @@ Every folder under `skills/` automatically registers as both an on-demand skill 
   # Option C — Checked into a single project workspace (shared with your team):
   mkdir -p .agents/skills && cp -r /tmp/m3e-theme/skills/* .agents/skills/
   ```
-- **Invoke in chat:** `/material-3-expressive-theme`, `/m3e-theme`, `/m3e-ui`, `/m3e-audio`, or `/m3e-audit`.
+- **Invoke in chat:** `/m3e` *(full system)*, `/m3e-theme`, `/m3e-ui`, `/m3e-audio`, `/m3e-audit`, or `/material-3-expressive-theme`.
 
 ---
 
@@ -134,7 +135,7 @@ mkdir -p .claude/skills && cp -r /tmp/m3e-theme/skills/* .claude/skills/
 # Optional — legacy flat commands format:
 mkdir -p ~/.claude/commands && cp /tmp/m3e-theme/commands/*.md ~/.claude/commands/
 ```
-- **Invoke in Claude Code:** Type `/m3e-theme`, `/m3e-ui`, `/m3e-audio`, `/m3e-audit`, or `/material-3-expressive-theme` (e.g., `/m3e-ui SettingsScreen`), or ask naturally and Claude loads the matching skill automatically.
+- **Invoke in Claude Code:** Type `/m3e` *(full system)* or `/m3e-theme`, `/m3e-ui`, `/m3e-audio`, `/m3e-audit` (e.g., `/m3e` or `/m3e-ui SettingsScreen`), or ask naturally and Claude loads the matching skill automatically.
 
 ---
 
@@ -153,7 +154,7 @@ mkdir -p ~/.codex/skills && cp -r /tmp/m3e-theme/skills/* ~/.codex/skills/
 # Optional — Custom Prompts (/prompts:m3e-*):
 mkdir -p ~/.codex/prompts && cp /tmp/m3e-theme/commands/*.md ~/.codex/prompts/
 ```
-- **Invoke in Codex:** Reference `$m3e-theme`, use `/skills`, run `/prompts:m3e-audit`, or describe your Android/Web UI task naturally.
+- **Invoke in Codex:** Use `$m3e` *(full system)*, `/skills`, `/prompts:m3e` (or `/prompts:m3e-audit`), or describe your Android/Web UI task naturally.
 
 ---
 
@@ -170,7 +171,7 @@ mkdir -p ~/.gemini/commands && cp /tmp/m3e-theme/commands/gemini/*.toml ~/.gemin
 # Optional — append master architecture notes into workspace GEMINI.md or keep skills/ nearby:
 mkdir -p .agents/skills && cp -r /tmp/m3e-theme/skills/* .agents/skills/
 ```
-- **Invoke in Gemini CLI:** Run `/m3e-theme`, `/m3e-ui`, `/m3e-audio`, or `/m3e-audit`.
+- **Invoke in Gemini CLI:** Run `/m3e` *(full system)*, `/m3e-theme`, `/m3e-ui`, `/m3e-audio`, or `/m3e-audit`.
 
 ---
 
@@ -187,7 +188,7 @@ mkdir -p .cursor/skills && cp -r /tmp/m3e-theme/skills/* .cursor/skills/
 # Optional — Scoped .mdc Project Rule for Compose & Web files:
 mkdir -p .cursor/rules && cp /tmp/m3e-theme/adapters/cursor/material-3-expressive-theme.mdc .cursor/rules/
 ```
-- **Invoke in Cursor:** Type `/m3e-ui` or `/m3e-audit` in Agent chat, or `@material-3-expressive-theme` if using the `.mdc` rule.
+- **Invoke in Cursor:** Type `/m3e` *(full system)*, `/m3e-ui`, or `/m3e-audit` in Agent chat, or `@material-3-expressive-theme` if using the `.mdc` rule.
 
 ---
 
@@ -225,12 +226,14 @@ material-3-expressive-theme/
 │   ├── themes-and-palettes.png
 │   ├── glass-and-sheets.png
 │   └── typography-motion-audio.png
-├── commands/                                       # Portable slash commands & prompts
+├── commands/                                       # Compact portable slash commands & prompts (~1-2 KB)
+│   ├── m3e.md                                      # Universal full-system command
 │   ├── m3e-theme.md                                # Claude Code (~/.claude/commands) & Codex (~/.codex/prompts)
 │   ├── m3e-ui.md
 │   ├── m3e-audio.md
 │   ├── m3e-audit.md
 │   └── gemini/                                     # Gemini CLI (~/.gemini/commands)
+│       ├── m3e.toml                                # Universal full-system command
 │       ├── m3e-theme.toml
 │       ├── m3e-ui.toml
 │       ├── m3e-audio.toml
@@ -239,6 +242,7 @@ material-3-expressive-theme/
 │   └── cursor/
 │       └── material-3-expressive-theme.mdc         # Cursor scoped project rule
 └── skills/
+    ├── m3e/SKILL.md                                # /m3e universal shortcut (imports full system)
     ├── material-3-expressive-theme/                # Master full skill (/material-3-expressive-theme)
     │   ├── SKILL.md
     │   ├── references/
@@ -247,10 +251,10 @@ material-3-expressive-theme/
     │   │   └── motion-gestures-and-sound.md
     │   └── resources/
     │       └── font_certs.xml
-    ├── m3e-theme/SKILL.md                          # /m3e-theme shortcut skill
-    ├── m3e-ui/SKILL.md                             # /m3e-ui shortcut skill
-    ├── m3e-audio/SKILL.md                          # /m3e-audio shortcut skill
-    └── m3e-audit/SKILL.md                          # /m3e-audit shortcut skill
+    ├── m3e-theme/SKILL.md                          # /m3e-theme compact part skill
+    ├── m3e-ui/SKILL.md                             # /m3e-ui compact part skill
+    ├── m3e-audio/SKILL.md                          # /m3e-audio compact part skill
+    └── m3e-audit/SKILL.md                          # /m3e-audit compact part skill
 ```
 
 ---

@@ -1,41 +1,16 @@
 ---
 name: m3e-theme
 description: >-
-  Scaffold, implement, or upgrade the Material 3 Expressive 5-mode animated theme engine (OLED,
-  Dark, Dusk, Light, System), 5 tonal Bento palettes, Dynamic Material You override, Plus Jakarta
-  Sans tabular typography (tnum), and Web CSS custom properties. Trigger via /m3e-theme or when
-  setting up colors, fonts, or theme switching.
+  Scaffold or update the Material 3 Expressive 5-mode animated theme engine (OLED, Dark, Dusk,
+  Light, System), 5 Bento palettes, Material You override, Plus Jakarta Sans tnum typography, and
+  Web CSS tokens. Trigger via /m3e-theme.
 ---
 
-# /m3e-theme — 5-Mode Animated Theme Engine & Typography
+# /m3e-theme — Theme Engine, Palettes & Typography
 
-Apply this workflow to whatever Android Jetpack Compose or Web codebase, module, or theme layer the user specifies. If `material-3-expressive-theme` is installed alongside this skill, read [tokens-and-typography.md](../material-3-expressive-theme/references/tokens-and-typography.md) for full matrices; all critical rules are summarized below.
+Read [tokens-and-typography.md](../material-3-expressive-theme/references/tokens-and-typography.md) (and [font_certs.xml](../material-3-expressive-theme/resources/font_certs.xml)) when available, then apply:
 
-## Steps
-
-1. **Implement 5 Switchable Theme Modes (`OLED` Default):**
-   - `OLED`: canvas `#000000`, card `#14141C`, elevated `#1C1C26`, nestedPill `#1E1E28`, sheetContainer `#16161F`, sheetField `#20202C`, hairline `#0AFFFFFF` *(only where needed)*.
-   - `DARK`: canvas `#121216`, card `#1E1E26`, elevated `#282834`, nestedPill `#2D2D3C`, sheetContainer `#1E1E26`, sheetField `#282834`.
-   - `DUSK`: canvas `#191926`, card `#242436`, elevated `#2E2E44`, nestedPill `#34344D`, sheetContainer `#242436`, sheetField `#303046`.
-   - `LIGHT`: canvas `#F8F8FC`, card `#ECECF4`, elevated `#FFFFFF`, nestedPill `#E0E2F0`, sheetContainer `#F2F2F8`, sheetField `#E4E4EE`, primary `#4347C7`, onPrimary `#FFFFFF`, onCanvas `#141526`.
-   - `SYSTEM`: follows `isSystemInDarkTheme()` / `prefers-color-scheme`.
-
-2. **Wire 5 Curated Accent Palettes + Tonal Bento Gradients:**
-   - Palettes: `ORION` (`#B4B8FF` / `#4347C7` / `#5E1B75`), `OCEAN` (`#7CC6FE`), `FOREST` (`#78D696`), `SUNSET` (`#F4A582`), `ROSE` (`#F7B8CC`).
-   - Semantic accents: Lime `#C6FF66` (`#141A08`), Emerald `#246D48` (`#D6FFE8`), Coral `#FF5C77`.
-   - When Dynamic Material You (`API 31+`) is ON, apply `dynamicDarkColorScheme` / `dynamicLightColorScheme` and **override surface/background tokens** from the active mode bundle so `OLED` remains `#000000` and `DUSK` remains `#191926`.
-   - Define `TonalBentoSpec` diagonal gradient fills (`ROYAL_BLUE`, `PLUM`, `TEAL`, `BRONZE`, `ROSE`) with high-contrast pastel equivalents for Light Mode. Zero hardcoded dark hex inks on cards or tiles.
-
-3. **Animate Transitions (`220ms` Morphing):**
-   - Animate every `ColorScheme`, Bento fill, and glass tint with `animateColorAsState(..., tween(220, FastOutSlowInEasing))` (bypassed in `LITE` mode or when `disableAnimations` is true).
-   - Sync `WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars / isAppearanceLightNavigationBars` cleanly via `SideEffect` (never recreate Activity).
-
-4. **Configure Google Fonts + Local Fallback + `tnum` Numerals:**
-   - Support 4 families: `Plus Jakarta Sans` (default), `Outfit`, `Space Grotesk`, `System` (`androidx.compose.ui:ui-text-google-fonts` + GMS certs `font_certs.xml` + bundled `res/font/*.ttf`).
-   - Scale fonts cleanly across `0.85f..1.20f`.
-   - Ban `FontFamily.Monospace` everywhere; apply `fontFeatureSettings = "tnum"` (`font-variant-numeric: tabular-nums` on Web) with `FontWeight.SemiBold` strictly on counters, percentages, timers, and slider readouts.
-
-5. **Web / HTML Parity (If Applicable):**
-   - Expose 5-mode CSS custom properties with `220ms cubic-bezier(0.4, 0, 0.2, 1)` transitions and sentence-case UI typography.
-
-6. **Verify:** Confirm all 5 themes switch with crisp ink contrast (especially `Light` mode), zero Activity flicker, and zero `FontFamily.Monospace` occurrences.
+1. **5 Theme Modes (`OLED` Default):** `OLED` (`#000000` / `#14141C` / `#16161F`), `DARK` (`#121216` / `#1E1E26`), `DUSK` (`#191926` / `#242436` / `#2E2E44`), `LIGHT` (`#F8F8FC` / `#ECECF4` / `#141526` ink / `#4347C7` primary), and `SYSTEM`. Ensure full Light Mode contrast with zero hardcoded dark colors.
+2. **5 Palettes + Dynamic Color (`API 31+`):** `ORION` (`#B4B8FF`), `OCEAN` (`#7CC6FE`), `FOREST` (`#78D696`), `SUNSET` (`#F4A582`), `ROSE` (`#F7B8CC`) + diagonal tonal Bento pairs (`ROYAL_BLUE`, `PLUM`, `TEAL`, `BRONZE`, `ROSE`) and semantic `Lime` `#C6FF66`, `Emerald` `#246D48`, `Coral` `#FF5C77`. Override Material You surfaces with the mode's exact canvas/card tokens.
+3. **`220ms` Morphing & System Bars:** Animate `ColorScheme`, Bento fills, and glass tints via `tween(220, FastOutSlowInEasing)` (`LITE` disables morphing). Sync `isAppearanceLightStatusBars / NavigationBars` via `SideEffect`.
+4. **Google Fonts + `tnum`:** Configure `Plus Jakarta Sans` (default), `Outfit`, `Space Grotesk`, `System` (`ui-text-google-fonts` + `res/font/*.ttf` fallback, `0.85x–1.20x` scaling). Ban `FontFamily.Monospace`; apply `fontFeatureSettings = "tnum"` on numeric readouts. Map `--canvas`/`--card` CSS variables for Web parity.
