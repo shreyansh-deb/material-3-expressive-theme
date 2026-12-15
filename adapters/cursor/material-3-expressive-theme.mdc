@@ -1,0 +1,14 @@
+---
+description: Material 3 Expressive (M3E) Android Jetpack Compose and Web UI design rules — 5 animated theme modes, borderless tonal Bento surfaces, live Haze/CSS frosted glass, solid opaque blurred-backdrop sheets, Plus Jakarta Sans tabular numerals (tnum), 120fps motion, and procedural SoundPool audio.
+globs: **/*.kt,**/*.kts,**/*.css,**/*.tsx,**/*.html
+alwaysApply: false
+---
+
+# Material 3 Expressive Theme Rules
+
+Follow `skills/material-3-expressive-theme/SKILL.md` (and `skills/m3e-{theme,ui,audio,audit}/SKILL.md`) when designing, implementing, or auditing UI:
+
+- **Zero Generic Borders or Monospace Numerals:** Never draw `1.dp` grey card outlines or use `FontFamily.Monospace` (`monospace` in CSS). Use borderless diagonal tonal Bento fills (`24.dp–28.dp` radius), `8%` organic corner watermarks, and `Plus Jakarta Sans` / `Outfit` / `Space Grotesk` with `fontFeatureSettings = "tnum"` (`tabular-nums`) on metrics/timers.
+- **5-Mode Animated Theme Parity (`OLED` default, `DARK`, `DUSK`, `LIGHT`, `SYSTEM`):** Morph colors over `220ms` (`FastOutSlowInEasing`), sync status/navigation bar contrast cleanly, and keep high-contrast `Light` parity (`#F8F8FC` canvas, `#141526` ink) with zero hardcoded dark surfaces.
+- **Window-Aware Haze Glass vs. Solid Opaque Modal Sheets:** Use strictly ONE `Modifier.hazeSource` per root scrollable tab for `Solid`/`Frosted`/`Transparent` floating bars (`FloatingAdaptiveDock`, detached FAB, snackbar, utility pills; `backdrop-filter` on Web). Keep every `ModalBottomSheet` & `Dialog` 100% opaque (`1.0f`) and blur the root screen (`14.dp`) behind open sheets.
+- **120fps Motion, Safe Holds & Tactile Audio:** Target peak `preferredDisplayModeId`, keep press scales in `Modifier.graphicsLayer`, use unique keys/`contentType`/`animateItem` on lists, cancel `3s` hold gestures cleanly past `touchSlop`, keep zero emojis or internal developer jargon, use 3-column permission rows, and pair `SoundPool` (`USAGE_MEDIA`, versioned WAV cache, `360–920 Hz` fundamentals, 3 distinct banks `Droplet`/`Wood`/`Glass`, synchronous profile preview) with `VibrationEffect` haptics.

@@ -5,20 +5,20 @@
 <h1 align="center">Material 3 Expressive Theme</h1>
 
 <p align="center">
-  <strong>A flagship Material 3 Expressive (M3E) design system &amp; engineering specification for Android (Jetpack Compose) and Web UIs.</strong>
+  <strong>A flagship Material 3 Expressive (M3E) design system, Agent Skills suite &amp; slash commands for Android (Jetpack Compose) and Web UIs.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Kotlin-2.0%2B-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin 2.0+" />
   <img src="https://img.shields.io/badge/Jetpack%20Compose%20%26%20Web-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose and Web Material 3" />
+  <img src="https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Gemini%20%7C%20Cursor-B4B8FF?style=for-the-badge" alt="Multi-Agent Ready" />
   <img src="https://img.shields.io/badge/Android-API%2026%E2%80%9335-3DDC84?style=for-the-badge&logo=android&logoColor=0B2616" alt="Android API 26-35" />
-  <img src="https://img.shields.io/badge/Antigravity-Skill%20%26%20Plugin-B4B8FF?style=for-the-badge" alt="Antigravity Skill & Plugin" />
   <img src="https://img.shields.io/badge/License-MIT-246D48?style=for-the-badge" alt="MIT License" />
 </p>
 
 ---
 
-**Material 3 Expressive Theme** builds interfaces that feel warm, physical, calm, and responsive at 120fps across both **Android (Jetpack Compose)** and **Web/HTML**, eliminating sterile flat wireframes and generic UI templates. It pairs borderless tonal Bento cards with live backdrop-blur glass, zero-bleed opaque sheets, `Plus Jakarta Sans` tabular (`tnum`) typography, low-friction UX rules, and 3 acoustically distinct procedural `SoundPool` audio banks synced with haptics.
+**Material 3 Expressive Theme** builds interfaces that feel warm, physical, calm, and responsive at 120fps across both **Android (Jetpack Compose)** and **Web/HTML**, eliminating sterile flat wireframes and generic UI templates. It pairs borderless tonal Bento cards with live backdrop-blur glass, zero-bleed opaque sheets, `Plus Jakarta Sans` tabular (`tnum`) typography, low-friction UX rules, and 3 acoustically distinct procedural `SoundPool` audio banks synced with haptics—packaged with **5 Agent Skills & Slash Commands** ready for every major AI coding agent.
 
 ---
 
@@ -50,7 +50,7 @@ Real screenshots captured directly from a Jetpack Compose implementation across 
 
 Android `ModalBottomSheet` runs in a separate `DialogWindow`, meaning `Haze` backdrop blur cannot sample behind it and translucent sheet tints bleed background cards into form fields. This architecture solves both cleanly:
 
-- **In-Window Floating UI (`dev.chrisbanes.haze`):** Strictly **one** `Modifier.hazeSource` per scrollable `LazyColumn` feeds `Solid`, `Frosted` (`22.dp` blur, `0.78f` tint, `18% -> 4%` specular rim), and `Transparent` (`14.dp` blur, `0.52f` tint) glass on the floating pill dock, detached `+` FAB, snackbar, and header pills.
+- **In-Window Floating UI (`dev.chrisbanes.haze` / CSS `backdrop-filter`):** Strictly **one** `Modifier.hazeSource` per scrollable `LazyColumn` feeds `Solid`, `Frosted` (`22.dp` blur, `0.78f` tint, `18% -> 4%` specular rim), and `Transparent` (`14.dp` blur, `0.52f` tint) glass on the floating pill dock, detached `+` FAB, snackbar, and header pills.
 - **100% Solid Opaque Modal Sheets:** Every `ModalBottomSheet` uses solid `1.0f` surface tokens (`#16161F` OLED / `#F2F2F8` Light) + `62%` black scrim, while animating `Modifier.blur(14.dp)` onto the underlying root screen container on Android 12+.
 
 <p align="center">
@@ -72,6 +72,122 @@ Android `ModalBottomSheet` runs in a separate `DialogWindow`, meaning `Haze` bac
 <p align="center">
   <img src="assets/typography-motion-audio.png" alt="Google Fonts Typography with Tabular Numerals, 120fps Motion, and 3 Distinct SoundPool WAV Banks" width="100%" />
 </p>
+
+---
+
+## Slash Commands & Included Skills
+
+This repository ships both the **complete master specification** and **4 focused workflow slash commands** so you can trigger the full system or target a single layer cleanly:
+
+| Command / Skill | Scope | Best When You Want To... |
+| :--- | :--- | :--- |
+| `/material-3-expressive-theme` | Full design system + deep references | Design or build an entire Android/Web app with every token, component, splash screen, adaptive icon & Glance widget |
+| `/m3e-theme` | Theme engine, palettes & typography | Implement or fix 5 theme modes, Bento gradients, Light Mode parity, Web CSS variables, and `Plus Jakarta Sans` (`tnum`) |
+| `/m3e-ui` | Bento layouts, glass & components | Build/overhaul screens with `Haze` glass docks, opaque blurred-backdrop sheets, wavy progress, `3s` holds & 120fps scroll |
+| `/m3e-audio` | Procedural `SoundPool` & haptics | Synthesize 44.1 kHz WAV banks (`Droplet`, `Wood`, `Glass`), fix silent/harsh audio, and wire synchronous previews |
+| `/m3e-audit` | Full QA checklist & 6 Gotchas audit | Scan a codebase for `Monospace`, emojis, dev jargon, Light Mode bugs, modal bleed-through, or gesture hijacking |
+
+---
+
+## Using This Skill Across Coding Agents
+
+All skills follow the open **`SKILL.md` Agent Skills standard** (compatible with slash commands out of the box), alongside dedicated command prompts (`commands/*.md`, `commands/gemini/*.toml`) and a Cursor `.mdc` rule (`adapters/cursor/`).
+
+### Google Antigravity (Desktop, CLI & Android)
+
+Every folder under `skills/` automatically registers as both an on-demand skill and a first-class `/<name>` slash command in Antigravity chat:
+
+- **One-command Plugin Install (Desktop / CLI):**
+  ```bash
+  agy plugin install https://github.com/shreyansh-deb/material-3-expressive-theme
+  ```
+- **Manual Install (Desktop, Android, or Per-Project):**
+  ```bash
+  git clone https://github.com/shreyansh-deb/material-3-expressive-theme.git /tmp/m3e-theme
+
+  # Option A — Global on Desktop / Linux / macOS:
+  cp -r /tmp/m3e-theme/skills/* ~/.gemini/config/skills/
+
+  # Option B — Global on Antigravity Android:
+  cp -r /tmp/m3e-theme/skills/* /data/user/0/com.agy/files/.gemini/config/skills/
+
+  # Option C — Checked into a single project workspace (shared with your team):
+  mkdir -p .agents/skills && cp -r /tmp/m3e-theme/skills/* .agents/skills/
+  ```
+- **Invoke in chat:** `/material-3-expressive-theme`, `/m3e-theme`, `/m3e-ui`, `/m3e-audio`, or `/m3e-audit`.
+
+---
+
+### Claude Code
+
+Claude Code natively discovers `.claude/skills/<name>/SKILL.md` and turns each skill folder into a `/<name>` slash command (with `/reload-skills` if a session is already running):
+
+```bash
+git clone https://github.com/shreyansh-deb/material-3-expressive-theme.git /tmp/m3e-theme
+
+# Personal (all projects):
+mkdir -p ~/.claude/skills && cp -r /tmp/m3e-theme/skills/* ~/.claude/skills/
+
+# OR project-scoped (inside your repo):
+mkdir -p .claude/skills && cp -r /tmp/m3e-theme/skills/* .claude/skills/
+
+# Optional — legacy flat commands format:
+mkdir -p ~/.claude/commands && cp /tmp/m3e-theme/commands/*.md ~/.claude/commands/
+```
+- **Invoke in Claude Code:** Type `/m3e-theme`, `/m3e-ui`, `/m3e-audio`, `/m3e-audit`, or `/material-3-expressive-theme` (e.g., `/m3e-ui SettingsScreen`), or ask naturally and Claude loads the matching skill automatically.
+
+---
+
+### OpenAI Codex CLI
+
+Codex scans `.agents/skills/` (workspace or `~/.agents/skills/`) and `~/.codex/skills/` for `SKILL.md` skills, and `~/.codex/prompts/*.md` for prompt shortcuts:
+
+```bash
+git clone https://github.com/shreyansh-deb/material-3-expressive-theme.git /tmp/m3e-theme
+
+# Recommended — Project or Global Agent Skills (shared standard with Antigravity & Cursor):
+mkdir -p .agents/skills && cp -r /tmp/m3e-theme/skills/* .agents/skills/
+# Or globally for all repos:
+mkdir -p ~/.codex/skills && cp -r /tmp/m3e-theme/skills/* ~/.codex/skills/
+
+# Optional — Custom Prompts (/prompts:m3e-*):
+mkdir -p ~/.codex/prompts && cp /tmp/m3e-theme/commands/*.md ~/.codex/prompts/
+```
+- **Invoke in Codex:** Reference `$m3e-theme`, use `/skills`, run `/prompts:m3e-audit`, or describe your Android/Web UI task naturally.
+
+---
+
+### Gemini CLI
+
+Gemini CLI loads custom TOML slash commands from `~/.gemini/commands/` or `<project>/.gemini/commands/`:
+
+```bash
+git clone https://github.com/shreyansh-deb/material-3-expressive-theme.git /tmp/m3e-theme
+
+# Install /m3e-theme, /m3e-ui, /m3e-audio, /m3e-audit globally:
+mkdir -p ~/.gemini/commands && cp /tmp/m3e-theme/commands/gemini/*.toml ~/.gemini/commands/
+
+# Optional — append master architecture notes into workspace GEMINI.md or keep skills/ nearby:
+mkdir -p .agents/skills && cp -r /tmp/m3e-theme/skills/* .agents/skills/
+```
+- **Invoke in Gemini CLI:** Run `/m3e-theme`, `/m3e-ui`, `/m3e-audio`, or `/m3e-audit`.
+
+---
+
+### Cursor
+
+Cursor supports **Agent Skills** (`SKILL.md` in `.cursor/skills/`, `.agents/skills/`, or `~/.cursor/skills/`) for `/` slash commands in Agent chat, as well as scoped `.cursor/rules/*.mdc` rules:
+
+```bash
+git clone https://github.com/shreyansh-deb/material-3-expressive-theme.git /tmp/m3e-theme
+
+# Agent Skills (enables /m3e-theme, /m3e-ui, /m3e-audio, /m3e-audit):
+mkdir -p .cursor/skills && cp -r /tmp/m3e-theme/skills/* .cursor/skills/
+
+# Optional — Scoped .mdc Project Rule for Compose & Web files:
+mkdir -p .cursor/rules && cp /tmp/m3e-theme/adapters/cursor/material-3-expressive-theme.mdc .cursor/rules/
+```
+- **Invoke in Cursor:** Type `/m3e-ui` or `/m3e-audit` in Agent chat, or `@material-3-expressive-theme` if using the `.mdc` rule.
 
 ---
 
@@ -109,40 +225,33 @@ material-3-expressive-theme/
 │   ├── themes-and-palettes.png
 │   ├── glass-and-sheets.png
 │   └── typography-motion-audio.png
+├── commands/                                       # Portable slash commands & prompts
+│   ├── m3e-theme.md                                # Claude Code (~/.claude/commands) & Codex (~/.codex/prompts)
+│   ├── m3e-ui.md
+│   ├── m3e-audio.md
+│   ├── m3e-audit.md
+│   └── gemini/                                     # Gemini CLI (~/.gemini/commands)
+│       ├── m3e-theme.toml
+│       ├── m3e-ui.toml
+│       ├── m3e-audio.toml
+│       └── m3e-audit.toml
+├── adapters/
+│   └── cursor/
+│       └── material-3-expressive-theme.mdc         # Cursor scoped project rule
 └── skills/
-    └── material-3-expressive-theme/
-        ├── SKILL.md                                # Primary skill rules & implementation checklist
-        ├── references/
-        │   ├── tokens-and-typography.md
-        │   ├── glass-sheets-and-components.md
-        │   └── motion-gestures-and-sound.md
-        └── resources/
-            └── font_certs.xml
+    ├── material-3-expressive-theme/                # Master full skill (/material-3-expressive-theme)
+    │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── tokens-and-typography.md
+    │   │   ├── glass-sheets-and-components.md
+    │   │   └── motion-gestures-and-sound.md
+    │   └── resources/
+    │       └── font_certs.xml
+    ├── m3e-theme/SKILL.md                          # /m3e-theme shortcut skill
+    ├── m3e-ui/SKILL.md                             # /m3e-ui shortcut skill
+    ├── m3e-audio/SKILL.md                          # /m3e-audio shortcut skill
+    └── m3e-audit/SKILL.md                          # /m3e-audit shortcut skill
 ```
-
----
-
-## Install & Use With Antigravity
-
-### Option 1 — Install as an Antigravity Plugin (Desktop / CLI)
-
-```bash
-agy plugin install https://github.com/shreyansh-deb/material-3-expressive-theme
-```
-
-### Option 2 — Install as a Skill (Desktop, Android, or Per-Project)
-
-Clone this repository or download the `skills/material-3-expressive-theme/` folder into your Antigravity skills path:
-
-- **Antigravity Desktop / CLI (Global):** `~/.gemini/config/skills/material-3-expressive-theme/`
-- **Antigravity Android (Global):** `/data/user/0/com.agy/files/.gemini/config/skills/material-3-expressive-theme/`
-- **Single Android Project Workspace:** `<your-project>/.agents/skills/material-3-expressive-theme/`
-
-### Triggering in Chat
-
-Start a new conversation (or invoke `/material-3-expressive-theme`) and prompt Antigravity naturally, for example:
-- *"Design our Android Jetpack Compose theme engine and Bento settings hub using Material 3 Expressive Theme."*
-- *"Audit our Compose modal sheets, font numerals, and floating dock blur against Material 3 Expressive Theme."*
 
 ---
 
